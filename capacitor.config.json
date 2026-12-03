@@ -1,0 +1,11 @@
+{
+  "appId": "com.xopert.tidebreak",
+  "appName": "Tidebreak",
+  "webDir": "www",
+  "backgroundColor": "#02121f",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

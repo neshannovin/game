@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#02121f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>TIDEBREAK — Archipelago Defense</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="ocean"></canvas>
+<canvas id="fx"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="glass hud-left"><div id="hudSector" class="hud-title">—</div><div id="hudWave" class="hud-sub">—</div></div>
+    <div class="hud-center"><div id="hudScore" class="score">0</div><div id="hudCombo" class="combo"></div></div>
+    <div class="glass hud-right">
+      <div class="power"><div class="power-bar"><div id="powerFill"></div></div><span id="powerTxt">60</span></div>
+      <div class="salv"><span class="salv-ico"></span><span id="hudSalv">0</span></div>
+      <button id="pauseBtn" class="icon-btn" aria-label="Pause">❚❚</button>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <div id="abilities"></div>
+    <button id="ultBtn" class="ult"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="ult-bg"/><circle id="ultRing" cx="50" cy="50" r="44" class="ult-ring"/></svg>
+      <span class="ult-ico">≋</span><span class="ult-lbl">TIDEBREAK</span></button>
+  </div>
+  <div id="banner"><div id="bannerT"></div><div id="bannerS"></div></div>
+</div>
+
+<!-- MAIN MENU -->
+<section id="menu" class="screen">
+  <div class="title-wrap">
+    <div class="kicker">ARCHIPELAGO DEFENSE</div>
+    <h1 class="logo">TIDE<span>BREAK</span></h1>
+    <div class="tag">Hold the islands. Command the sea.</div>
+  </div>
+  <div class="menu-btns">
+    <button class="btn primary" data-go="campaign">CAMPAIGN</button>
+    <button class="btn" data-go="armory">ARMORY</button>
+    <button class="btn" data-go="settings">SETTINGS</button>
+  </div>
+  <div class="foot">v1.0 · XOPERT</div>
+</section>
+
+<!-- CAMPAIGN MAP -->
+<section id="campaign" class="screen hidden">
+  <div class="screen-head"><button class="btn back" data-go="menu">‹ BACK</button><h2>OPERATIONS MAP</h2><div class="salv big"><span class="salv-ico"></span><span class="salvTotal">0</span></div></div>
+  <div id="map"><svg id="mapLines"></svg></div>
+</section>
+
+<!-- BRIEFING -->
+<section id="brief" class="screen hidden">
+  <div class="panel glass">
+    <div class="kicker" id="briefSub">—</div>
+    <h2 id="briefName">—</h2>
+    <div id="briefEnv" class="env"></div>
+    <p id="briefText"></p>
+    <div class="brief-cols"><div><h4>ENEMY INTEL</h4><div id="briefIntel" class="chips"></div></div><div><h4>YOUR ARSENAL</h4><div id="briefArsenal" class="chips"></div></div></div>
+    <div class="row"><button class="btn" data-go="campaign">ABORT</button><button class="btn primary" id="deployBtn">DEPLOY</button></div>
+  </div>
+</section>
+
+<!-- ARMORY -->
+<section id="armory" class="screen hidden">
+  <div class="screen-head"><button class="btn back" data-go="menu">‹ BACK</button><h2>ARMORY</h2><div class="salv big"><span class="salv-ico"></span><span class="salvTotal">0</span></div></div>
+  <div id="upgrades"></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="screen hidden">
+  <div class="panel glass narrow">
+    <h2>SETTINGS</h2>
+    <div class="set-row"><span>Graphics quality</span><div class="seg" id="setQuality"><button data-v="low">LOW</button><button data-v="med">MED</button><button data-v="high">HIGH</button></div></div>
+    <div class="set-row"><span>Sound</span><div class="seg" id="setSound"><button data-v="1">ON</button><button data-v="0">OFF</button></div></div>
+    <div class="set-row"><span>Screen shake</span><div class="seg" id="setShake"><button data-v="1">ON</button><button data-v="0">OFF</button></div></div>
+    <div class="row"><button class="btn danger" id="resetBtn">RESET PROGRESS</button><button class="btn primary" data-go="menu">DONE</button></div>
+  </div>
+</section>
+
+<!-- PAUSE -->
+<section id="pause" class="screen hidden dim">
+  <div class="panel glass narrow center">
+    <h2>PAUSED</h2>
+    <div class="col"><button class="btn primary" id="resumeBtn">RESUME</button><button class="btn" id="restartBtn">RESTART SECTOR</button><button class="btn" id="quitBtn">RETREAT TO MAP</button></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="screen hidden dim">
+  <div class="panel glass narrow center">
+    <div class="kicker" id="resKicker">—</div>
+    <h2 id="resTitle">—</h2>
+    <div id="resStars" class="stars"></div>
+    <div class="res-grid">
+      <span>Combat score</span><b id="resScore">0</b>
+      <span>HQ integrity bonus</span><b id="resInt">0</b>
+      <span>Kills</span><b id="resKills">0</b>
+      <span>Salvage recovered</span><b id="resSalv">0</b>
+      <span class="tot">FINAL SCORE</span><b class="tot" id="resFinal">0</b>
+    </div>
+    <div id="resBest" class="best hidden">NEW RECORD</div>
+    <div class="row"><button class="btn" id="resMap">MAP</button><button class="btn" id="resArmory">ARMORY</button><button class="btn primary" id="resNext">NEXT</button></div>
+  </div>
+</section>
+
+<div id="rotate" class="hidden"><div>↻</div><p>Rotate your device to landscape</p></div>
+
+<script src="js/data.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

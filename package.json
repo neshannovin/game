@@ -1,0 +1,22 @@
+{
+  "name": "tidebreak",
+  "version": "1.0.0",
+  "description": "TIDEBREAK: Archipelago Defense. A real-time naval defense game for Android with a WebGL ocean and fully procedural graphics and audio.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "serve": "npx --yes http-server www -p 8080 -c-1",
+    "test": "node tools/smoke-test.js",
+    "android:add": "npx cap add android && node tools/android-config.js",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:build": "npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
